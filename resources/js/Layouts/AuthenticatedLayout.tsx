@@ -3,10 +3,8 @@ import Dropdown from "@/Components/Dropdown";
 import NavLink from "@/Components/NavLink";
 import ResponsiveNavLink from "@/Components/ResponsiveNavLink";
 import { Link, usePage } from "@inertiajs/react";
-import { BaggageClaim, Handbag } from "lucide-react";
 import { PropsWithChildren, ReactNode, useState } from "react";
-import { BsHandbag, BsHandbagFill } from "react-icons/bs";
-import { PiHandbagFill } from "react-icons/pi";
+import DarkModeToggle from "@/Components/DarkModeToggle";
 import { RiHandbagFill } from "react-icons/ri";
 
 export default function Authenticated({
@@ -19,22 +17,22 @@ export default function Authenticated({
         useState(false);
 
     return (
-        <div className="min-h-screen bg-gray-100">
-            <nav className="border-b border-gray-100 bg-white">
-                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                    <div className="flex h-16 justify-between">
-                        <div className="flex">
-                            <div className="flex shrink-0 items-center">
+        <div className="min-h-screen bg-gray-100 dark:bg-slate-900">
+            <nav className="border-b border-gray-100 bg-white dark:bg-slate-950">
+                <div className="mx-auto max-w-7xl  px-4 sm:px-6 lg:px-8">
+                    <div className="flex h-16 justify-between ">
+                        <div className="flex ">
+                            <div className="flex shrink-0 items-center dark:text-white ">
                                 <Link href="/">
                                     <RiHandbagFill
                                         size={40}
-                                        className="hover:scale-105"
+                                        className="hover:scale-105 transition-transform duration-300"
                                     />
                                     {/* <ApplicationLogo className="block h-9 w-auto fill-current text-gray-800" /> */}
                                 </Link>
                             </div>
 
-                            <div className="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
+                            <div className="hidden text space-x-8 sm:-my-px sm:ms-10 sm:flex">
                                 <NavLink
                                     href={route("dashboard")}
                                     active={route().current("dashboard")}
@@ -44,8 +42,8 @@ export default function Authenticated({
                             </div>
                         </div>
 
-                        <div className="hidden sm:ms-6 sm:flex sm:items-center">
-                            <div className="relative ms-3">
+                        <div className="hidden sm:ms-6 sm:flex sm:items-center ">
+                            <div className="relative ms-3 ">
                                 <Dropdown>
                                     <Dropdown.Trigger>
                                         <span className="inline-flex rounded-md">
@@ -86,6 +84,11 @@ export default function Authenticated({
                                         </Dropdown.Link>
                                     </Dropdown.Content>
                                 </Dropdown>
+                            </div>
+
+                            {/* Dark mode toggle */}
+                            <div className="ms-3">
+                                <DarkModeToggle />
                             </div>
                         </div>
 
@@ -138,7 +141,7 @@ export default function Authenticated({
                         " sm:hidden"
                     }
                 >
-                    <div className="space-y-1 pb-3 pt-2">
+                    <div className="space-y-1 pb-3 pt-2 ">
                         <ResponsiveNavLink
                             href={route("dashboard")}
                             active={route().current("dashboard")}
@@ -174,8 +177,8 @@ export default function Authenticated({
             </nav>
 
             {header && (
-                <header className="bg-white shadow">
-                    <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+                <header className="bg-white shadow dark:bg-slate-950">
+                    <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 ">
                         {header}
                     </div>
                 </header>
