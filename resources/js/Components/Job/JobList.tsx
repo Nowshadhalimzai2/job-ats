@@ -38,9 +38,19 @@ const JobList = ({ allJobs }: { allJobs: JobProps[] }) => {
                 <JobFilter jobs={jobs} setJobs={setJobs} />
             </section>
 
+            <div className="JobButton flex justify-end pb-5 mr-40 rounded-sm">
+                <a
+                    href={route("jobs.create")}
+                    className="px-3 py-2 rounded-sm border  max-w-[100px] hover:bg-white/5"
+                >
+                    {" "}
+                    Post Job
+                </a>
+            </div>
+
             {/*==================== job search section =================*/}
-            <section className="">
-                <div className="relative max-w-4xl mx-auto  z-0">
+            <section className=" flex flex-col max-w-4xl mx-auto  z-0">
+                <div className="relative">
                     <Search className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-gray-400 " />
                     <TextInput
                         onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
@@ -54,10 +64,14 @@ const JobList = ({ allJobs }: { allJobs: JobProps[] }) => {
             </section>
 
             {/* ==================  JOB LIST ===================== */}
-            <ul className="mt-6 space-y-4 max-w-4xl mx-auto">
+            <div className="mt-6 gap-y-3 max-w-4xl mx-auto">
                 {jobs.map((job) => (
-                    <li key={job.id}>
-                        <div className="bg-white space-y-3 dark:bg-slate-950 border dark:border-gray-400 dark:hover:shadow-white shadow-md hover:shadow-gray-900 rounded-lg p-4">
+                    <a
+                        href={route("jobs.show", job.id)}
+                        key={job.id}
+                        className=""
+                    >
+                        <div className="bg-white space-y-3 dark:bg-slate-950 border dark:border-gray-400 dark:hover:shadow-white shadow-md hover:shadow-gray-900 rounded-lg mb-3 p-4">
                             <h2 className="text-xl font-bold dark:text-white text-gray-800 pb-3">
                                 {job.title}
                             </h2>
@@ -83,9 +97,9 @@ const JobList = ({ allJobs }: { allJobs: JobProps[] }) => {
                                 Closing Date: {job.closing_date}
                             </p>
                         </div>
-                    </li>
+                    </a>
                 ))}
-            </ul>
+            </div>
         </div>
     );
 };
