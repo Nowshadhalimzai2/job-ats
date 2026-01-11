@@ -26,7 +26,7 @@ export default function Authenticated({
                                 <Link href="/">
                                     <RiHandbagFill
                                         size={40}
-                                        className="hover:scale-105 transition-transform duration-300"
+                                        className="hover:scale-105 text-yellow-950 transition-transform duration-300"
                                     />
                                     {/* <ApplicationLogo className="block h-9 w-auto fill-current text-gray-800" /> */}
                                 </Link>

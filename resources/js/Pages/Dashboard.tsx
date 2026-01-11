@@ -1,10 +1,11 @@
 import ApplicationList from "@/Components/Application/ApplicationList";
 import JobList from "@/Components/Job/JobList";
 import AuthenticatedLayout from "@/Layouts/AuthenticatedLayout";
+import { JobProps } from "@/types/customTypes";
 import { Head } from "@inertiajs/react";
 import { useState } from "react";
 
-export default function Dashboard() {
+export default function Dashboard({ jobs }: { jobs: JobProps[] }) {
     const [selectedTab, setSelectedTab] = useState<"Jobs" | "Applications">(
         "Jobs"
     );
@@ -47,7 +48,7 @@ export default function Dashboard() {
                     <div className="overflow-hidden bg-white shadow-sm sm:rounded-lg">
                         <div className="p-6  text-gray-900 dark:bg-slate-950 dark:text-gray-100">
                             {selectedTab === "Jobs" ? (
-                                <JobList />
+                                <JobList allJobs={jobs} />
                             ) : (
                                 <ApplicationList />
                             )}
