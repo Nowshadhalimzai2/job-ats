@@ -2,14 +2,17 @@ import ApplicationList from "@/Components/Application/ApplicationList";
 import JobList from "@/Components/Job/JobList";
 import Nav from "@/Components/Nav";
 import AuthenticatedLayout from "@/Layouts/AuthenticatedLayout";
-import { JobProps } from "@/types/customTypes";
+import { ApplicationProps, JobProps } from "@/types/customTypes";
 import { Head } from "@inertiajs/react";
 import { useState } from "react";
 
-export default function Index({ jobs }: { jobs: JobProps[] }) {
-    const [selectedTab, setSelectedTab] = useState<"Jobs" | "Applications">(
-        "Jobs"
-    );
+export default function Index({
+    jobs,
+    applications,
+}: {
+    jobs: JobProps[];
+    applications: ApplicationProps[];
+}) {
     return (
         <AuthenticatedLayout
             header={
@@ -18,31 +21,23 @@ export default function Index({ jobs }: { jobs: JobProps[] }) {
                         Jobs
                     </h2>
                     <div className="flex space-x-8">
-                        <button
-                            onClick={() => setSelectedTab("Jobs")}
-                            className={`text-xl ${
-                                selectedTab === "Jobs"
-                                    ? "font-bold dark:text-white text-black"
-                                    : "text-gray-500 "
-                            } leading-tight  `}
+                        <a
+                            href={route("jobs.index")}
+                            className={`text-xl hover:text-gray-500 font-bold dark:text-white text-black leading-tight  `}
                         >
                             Jobs
-                        </button>
-                        <button
-                            onClick={() => setSelectedTab("Applications")}
-                            className={`text-xl ${
-                                selectedTab === "Applications"
-                                    ? "font-bold dark:text-white text-black"
-                                    : "text-gray-500 "
-                            } leading-tight  `}
+                        </a>
+                        <a
+                            href={route("applications.index")}
+                            className="text-xl hover:text-gray-500 font-bold dark:text-white text-black leading-tight  "
                         >
                             Applications
-                        </button>
+                        </a>
                     </div>
                 </div>
             }
         >
-            <Head title="Dashboard" />
+            <Head title="Jobs" />
 
             {/* <Nav jobs={jobs} selectedTab={selectedTab} /> */}
 
@@ -50,11 +45,7 @@ export default function Index({ jobs }: { jobs: JobProps[] }) {
                 <div className="mx-auto max-w-7xl sm:px-6 lg:px-8">
                     <div className="overflow-hidden bg-white shadow-sm sm:rounded-lg">
                         <div className="p-6  text-gray-900 dark:bg-slate-950 dark:text-gray-100">
-                            {selectedTab === "Jobs" ? (
-                                <JobList allJobs={jobs} />
-                            ) : (
-                                <ApplicationList />
-                            )}
+                            <JobList allJobs={jobs} />
                         </div>
                     </div>
                 </div>

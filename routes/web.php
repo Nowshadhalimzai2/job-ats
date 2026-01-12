@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ApplicationController;
 use App\Http\Controllers\MyJobController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Foundation\Application;
@@ -23,7 +24,7 @@ Route::get('/', function () {
 // });
 
 Route::middleware(['auth', 'web'])->resource('jobs', MyJobController::class);
-
+Route::middleware(['auth', 'web'])->resource('applications', ApplicationController::class);
 
 Route::get('/dashboard', function () {
     return Inertia::render('Dashboard');

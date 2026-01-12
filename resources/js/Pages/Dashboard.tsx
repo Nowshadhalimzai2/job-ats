@@ -21,7 +21,7 @@ const Dashboard = () => {
                                 Jobs
                             </a>
                             <a
-                                href="" //{route("jobs.index")}
+                                href={route("applications.index")}
                                 className={`text-xl leading-tight font-bold dark:text-gray-500 text-black dark:hover:text-white`}
                             >
                                 Applications

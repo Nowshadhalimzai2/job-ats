@@ -16,8 +16,8 @@ class Application extends Model
         'cover_letter',
         'status',
     ];
-    public function job(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    public function myJob(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
-        return $this->belongsTo(MyJob::class, 'job_id');
+        return $this->belongsTo(MyJob::class, 'my_job_id');
     }
 }

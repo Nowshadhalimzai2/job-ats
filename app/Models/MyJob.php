@@ -17,6 +17,6 @@ class MyJob extends Model
     ];
     public function applications()
     {
-        return $this->hasMany(Application::class, 'job_id');
+        return $this->hasMany(Application::class, 'my_job_id');
     }
 }

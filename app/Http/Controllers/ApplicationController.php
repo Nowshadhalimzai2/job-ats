@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Application;
 use Illuminate\Http\Request;
+use Inertia\Inertia;
 
 class ApplicationController extends Controller
 {
@@ -11,7 +13,9 @@ class ApplicationController extends Controller
      */
     public function index()
     {
-        //
+        $apps = Application::all();
+
+        return Inertia::render("Application/Index", ["applications" => $apps]);
     }
 
     /**
@@ -35,7 +39,7 @@ class ApplicationController extends Controller
      */
     public function show(string $id)
     {
-        //
+        return Inertia::render("Application/Show", ['applicant' => Application::with('myJob:id,title')->find($id)]);
     }
 
     /**
@@ -43,7 +47,7 @@ class ApplicationController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        return Inertia::render("Application/Edit", ['applicant' => Application::find($id)]);
     }
 
     /**
@@ -51,7 +55,15 @@ class ApplicationController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $data = $request->validate([
+            'applicant_name' => "min:3|string|required",
+            'applicant_email' => "required |email",
+            'status' => "required| string",
+            'resume_path' => "required | string| url",
+        ]);
+        $app = Application::create($data);
+
+        return redirect(route('applications.show', ['application' => $app]));
     }
 
     /**
@@ -59,6 +71,7 @@ class ApplicationController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        Application::destroy($id);
+        return redirect(route('applications.index'));
     }
 }

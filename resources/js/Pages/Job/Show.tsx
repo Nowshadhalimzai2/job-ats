@@ -10,6 +10,8 @@ import EditJob from "@/Components/Job/EditJob";
 import DeleteJob from "@/Components/Job/DeleteJob";
 
 const Show = ({ job }: { job: JobProps }) => {
+    console.log("job count: ", job);
+
     return (
         <div className="min-h-screen pb-12">
             <AuthenticatedLayout
@@ -33,7 +35,7 @@ const Show = ({ job }: { job: JobProps }) => {
                                     </span>
                                     <div className="flex flex-col">
                                         <span className="text-5xl text-amber-950 dark:text-white font-extrabold">
-                                            45
+                                            {job.applications_count}
                                         </span>
                                         <span className="text-sm">
                                             Applications
@@ -43,20 +45,20 @@ const Show = ({ job }: { job: JobProps }) => {
                             </div>
                         </div>
                         <div className=" flex flex-col divide-y-2 mt-8 gap-y-4 px-4">
-                            <span className="flex gap-x-4 items-center">
+                            <span className="flex text-slate-900 gap-x-4 items-center">
                                 <MapPin className="" />
 
                                 {job.location}
                             </span>
-                            <span className="flex gap-x-4 items-center ">
+                            <span className="flex text-slate-900 gap-x-4 items-center ">
                                 <BiMoney size={25} className="text-green-500" />
                                 {job.salary}
                             </span>
-                            <span className="flex gap-x-4  items-center ">
+                            <span className="flex text-slate-900 gap-x-4  items-center ">
                                 <Clock className="" />
                                 {job.closing_date}
                             </span>
-                            <span className="flex gap-x-4 items-center">
+                            <span className="flex text-slate-900 gap-x-4 items-center">
                                 {(
                                     Array.isArray(job.status)
                                         ? job.status.includes("open")
@@ -78,7 +80,7 @@ const Show = ({ job }: { job: JobProps }) => {
                                     : job.status}
                             </span>
                             {/* 0000 */}
-                            <span className="flex gap-x-4 py-8">
+                            <span className="flex text-slate-900 gap-x-4 py-8">
                                 <MdDescription size={50} />
                                 {job.description}
                             </span>

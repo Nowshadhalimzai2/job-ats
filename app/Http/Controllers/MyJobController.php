@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Application;
 use App\Models\MyJob;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -13,6 +14,8 @@ class MyJobController extends Controller
      */
     public function index()
     {
+
+        // dd($applications);
         return Inertia::render('Job/Index', ['jobs' => MyJob::all()]);
     }
 
@@ -21,7 +24,7 @@ class MyJobController extends Controller
      */
     public function create()
     {
-        return Inertia::render('Job/Create');
+        return Inertia::render('Job/Create', ['jobs' => MyJob::all()]);
     }
 
     /**
@@ -45,7 +48,7 @@ class MyJobController extends Controller
      */
     public function show(string $id)
     {
-        return Inertia::render('Job/Show', ['job' => MyJob::findOrFail($id)]);
+        return Inertia::render('Job/Show', ['job' => MyJob::withCount("applications")->findOrFail($id)]);
     }
 
     /**

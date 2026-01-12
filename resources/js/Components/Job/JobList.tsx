@@ -75,27 +75,27 @@ const JobList = ({ allJobs }: { allJobs: JobProps[] }) => {
                             <h2 className="text-xl font-bold dark:text-white text-gray-800 pb-3">
                                 {job.title}
                             </h2>
-                            <p className="text-gray-600 items-center flex gap-x-4 dark:text-gray-300">
+                            <div className="text-gray-600 items-center flex gap-x-4 dark:text-gray-300">
                                 <LocateIcon size={20} />
                                 {job.location}
-                            </p>
-                            <p className="text-gray-600 flex gap-x-4 items-center dark:text-gray-300">
+                            </div>
+                            <div className="text-gray-600 flex gap-x-4 items-center dark:text-gray-300">
                                 <BsCash size={20} className="text-green-500" />
                                 {job.salary} AFG
-                            </p>
-                            <p className="text-gray-600 flex items-start gap-x-4 dark:text-gray-300">
+                            </div>
+                            <div className="text-gray-600 flex items-start gap-x-4 dark:text-gray-300">
                                 <MdDescription size={20} />{" "}
-                                <p>
+                                <div>
                                     {job.description.slice(0, 80)}
                                     <span className="underline text-blue-500">
                                         see more...
                                     </span>
-                                </p>
-                            </p>
-                            <p className="text-gray-600 flex items-center gap-x-4 dark:text-gray-300">
+                                </div>
+                            </div>
+                            <div className="text-gray-600 flex items-center gap-x-4 dark:text-gray-300">
                                 <Clock size={20} />
                                 Closing Date: {job.closing_date}
-                            </p>
+                            </div>
                         </div>
                     </a>
                 ))}
