@@ -1,11 +1,10 @@
-import { JobProps } from "@/types/customTypes";
+import { ApplicationProps, JobProps } from "@/types/customTypes";
 import React from "react";
 interface Props {
     setJobs: React.Dispatch<React.SetStateAction<JobProps[]>>;
     jobs: JobProps[];
 }
 const FilterOption = ({ jobs, setJobs }: Props) => {
-    let allJobs = jobs;
     const filter = (el: HTMLInputElement | null) => {
         if (!el) return;
         if ((el as any).__filterInit) return ((el as any).__filterInit = true);

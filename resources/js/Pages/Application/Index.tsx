@@ -1,22 +1,26 @@
 import TextInput from "@/Components/TextInput";
 import Authenticated from "@/Layouts/AuthenticatedLayout";
 import { ApplicationProps } from "@/types/customTypes";
-import { Clock, Search } from "lucide-react";
+import { Clock, Filter, Search } from "lucide-react";
 import { useEffect, useState } from "react";
 import { CgPathCrop } from "react-icons/cg";
 import { MdDescription, MdEmail } from "react-icons/md";
+
+type Status = "applied" | "shortlisted" | "interviewed" | "hired" | "rejected";
 
 const Index = ({ applications }: { applications: ApplicationProps[] }) => {
     const [applicants, setApplicants] = useState<ApplicationProps[]>(
         () => applications
     );
     const [searchTerm, setSearchTerm] = useState<string>("");
+    const [statusFilter, setStatusFilter] = useState<string>("");
 
     useEffect(() => {
-        if (searchTerm === "") {
-            setApplicants(applications);
-        } else {
-            const filteredJApplicants = applicants.filter(
+        let filtered = applications;
+
+        // Search filter
+        if (searchTerm !== "") {
+            filtered = filtered.filter(
                 (applicant) =>
                     applicant.applicant_name
                         .toLowerCase()
@@ -25,10 +29,17 @@ const Index = ({ applications }: { applications: ApplicationProps[] }) => {
                         .toLowerCase()
                         .includes(searchTerm.toLowerCase())
             );
-            setApplicants(filteredJApplicants);
         }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [searchTerm]);
+
+        // Status filter
+        if (statusFilter !== "") {
+            filtered = filtered.filter(
+                (applicant) => applicant.status === (statusFilter as Status)
+            );
+        }
+
+        setApplicants(filtered);
+    }, [searchTerm, statusFilter, applications]);
 
     return (
         <Authenticated
@@ -55,6 +66,27 @@ const Index = ({ applications }: { applications: ApplicationProps[] }) => {
             }
         >
             <div>
+                {/*==================== Filter section =================*/}
+
+                <div className="FilterSection max-w-4xl  py-6 rounded-md mx-auto">
+                    <div className="">
+                        <Filter className="dark:text-white" />
+                        <select
+                            value={statusFilter}
+                            onChange={(e) => setStatusFilter(e.target.value)}
+                            className="mt-1 block w-full rounded-md border-gray-300 dark:border-gray-700 
+             bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 
+             shadow-sm focus:ring-indigo-500 focus:border-indigo-500"
+                        >
+                            <option value="">All statuses</option>
+                            <option value="applied">Applied</option>
+                            <option value="shortlisted">Shortlisted</option>
+                            <option value="interviewed">Interviewed</option>
+                            <option value="hired">Hired</option>
+                            <option value="rejected">Rejected</option>
+                        </select>
+                    </div>
+                </div>
                 {/*==================== Applicants search section =================*/}
                 <section className=" flex flex-col max-w-4xl mx-auto  z-0">
                     <div className="relative">
@@ -71,13 +103,13 @@ const Index = ({ applications }: { applications: ApplicationProps[] }) => {
                 </section>
 
                 <div className="mt-6 gap-y-3 max-w-4xl mx-auto">
-                    {applications.map((applicant) => (
+                    {applicants.map((applicant) => (
                         <a
                             href={route("applications.show", applicant.id)}
                             key={applicant.id}
                             className=""
                         >
-                            <div className="bg-white space-y-3 dark:bg-slate-950 border dark:border-gray-400 dark:hover:shadow-white shadow-md hover:shadow-gray-900 rounded-lg mb-3 p-4">
+                            <div className="bg-white space-y-3 dark:bg-slate-950 border dark:border-gray-400 dark:hover:shadow-white shadow-md hover:shadow-gray-900 rounded-lg px-8 mb-3 p-4">
                                 <h2 className="text-xl font-bold dark:text-white text-gray-800 pb-3">
                                     {applicant.applicant_name}
                                 </h2>

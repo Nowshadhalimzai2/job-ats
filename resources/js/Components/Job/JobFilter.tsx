@@ -2,7 +2,7 @@ import { Filter } from "lucide-react";
 import React, { useState } from "react";
 import FilterOption from "./FilterOption";
 import { CgClose } from "react-icons/cg";
-import { JobProps } from "@/types/customTypes";
+import { ApplicationProps, JobProps } from "@/types/customTypes";
 
 interface Props {
     setJobs: React.Dispatch<React.SetStateAction<JobProps[]>>;

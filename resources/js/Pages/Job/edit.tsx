@@ -11,7 +11,29 @@ const edit = ({ job }: { job: JobProps }) => {
     });
     return (
         <div>
-            <Authenticated>
+            <Authenticated
+                header={
+                    <div className="flex justify-between space-x-5">
+                        <h2 className="text-xl font-semibold leading-tight dark:text-white text-gray-800 ">
+                            Edit: {job.title}
+                        </h2>
+                        <div className="flex space-x-8">
+                            <a
+                                href={route("jobs.index")}
+                                className={`text-xl hover:text-gray-500 font-bold dark:text-white text-black leading-tight  `}
+                            >
+                                Jobs
+                            </a>
+                            <a
+                                href={route("applications.index")}
+                                className="text-xl hover:text-gray-500 font-bold dark:text-white text-black leading-tight  "
+                            >
+                                Applications
+                            </a>
+                        </div>
+                    </div>
+                }
+            >
                 <div className="py-6">
                     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
                         <div className="bg-white dark:bg-slate-950 shadow sm:rounded-lg p-6">

@@ -1,17 +1,41 @@
 import Authenticated from "@/Layouts/AuthenticatedLayout";
 import { ApplicationProps } from "@/types/customTypes";
 import { useForm } from "@inertiajs/react";
+import { Edit } from "lucide-react";
 type Status = "applied" | "shortlisted" | "interviewed" | "hired" | "rejected";
 const edit = ({ applicant }: { applicant: ApplicationProps }) => {
     const { data, setData, errors, put, processing } = useForm({
-        name: applicant.applicant_name,
-        email: applicant.applicant_email,
+        applicant_name: applicant.applicant_name,
+        applicant_email: applicant.applicant_email,
         status: applicant.status,
         resume_path: applicant.resume_path,
     });
     return (
         <div>
-            <Authenticated>
+            <Authenticated
+                header={
+                    <div className="flex justify-between space-x-5">
+                        <h2 className="text-xl font-semibold leading-tight dark:text-white text-gray-800 ">
+                            Edit:
+                            {applicant.applicant_name}
+                        </h2>
+                        <div className="flex space-x-8">
+                            <a
+                                href={route("jobs.index")}
+                                className={`text-xl hover:text-gray-500 font-bold dark:text-white text-black leading-tight  `}
+                            >
+                                Jobs
+                            </a>
+                            <a
+                                href={route("applications.index")}
+                                className="text-xl hover:text-gray-500 font-bold dark:text-white text-black leading-tight  "
+                            >
+                                Applications
+                            </a>
+                        </div>
+                    </div>
+                }
+            >
                 <div className="py-6">
                     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
                         <div className="bg-white dark:bg-slate-950 shadow sm:rounded-lg p-6">
@@ -34,15 +58,18 @@ const edit = ({ applicant }: { applicant: ApplicationProps }) => {
                                         </label>
                                         <input
                                             type="text"
-                                            value={data.name}
+                                            value={data.applicant_name}
                                             onChange={(e) =>
-                                                setData("name", e.target.value)
+                                                setData(
+                                                    "applicant_name",
+                                                    e.target.value
+                                                )
                                             }
                                             className="mt-1 block w-full rounded-md border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 shadow-sm focus:ring-indigo-500 focus:border-indigo-500"
                                         />
-                                        {errors?.name && (
+                                        {errors?.applicant_name && (
                                             <p className="mt-1 text-sm text-red-600">
-                                                {errors.name}
+                                                {errors.applicant_name}
                                             </p>
                                         )}
                                     </div>
@@ -53,15 +80,18 @@ const edit = ({ applicant }: { applicant: ApplicationProps }) => {
                                         </label>
                                         <input
                                             type="text"
-                                            value={data.email}
+                                            value={data.applicant_email}
                                             onChange={(e) =>
-                                                setData("email", e.target.value)
+                                                setData(
+                                                    "applicant_email",
+                                                    e.target.value
+                                                )
                                             }
                                             className="mt-1 block w-full rounded-md border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 shadow-sm focus:ring-indigo-500 focus:border-indigo-500"
                                         />
-                                        {errors?.email && (
+                                        {errors?.applicant_email && (
                                             <p className="mt-1 text-sm text-red-600">
-                                                {errors.email}
+                                                {errors.applicant_email}
                                             </p>
                                         )}
                                     </div>
