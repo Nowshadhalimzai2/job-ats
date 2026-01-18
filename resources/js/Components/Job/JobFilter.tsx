@@ -18,7 +18,9 @@ const Filter = ({ jobs, setJobs, className }: Props) => {
         setFilterBasedOn(value);
 
         if (value === "salary") {
-            const sorted = [...jobs].sort((a, b) => a.salary - b.salary);
+            const sorted = [...jobs].sort(
+                (a, b) => Number(a.salary) - Number(b.salary)
+            );
             setJobs(sorted);
         } else if (value === "open") {
             const filtered = jobs.filter((job) => job.status === "open");
