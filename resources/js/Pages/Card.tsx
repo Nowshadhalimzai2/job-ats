@@ -14,21 +14,25 @@ interface Props {
 }
 const Card = ({ value, text }: Props) => {
     return (
-        <div className="rounded-md bg-slate-300 hover:scale-100 dark:bg-white/5 dark:border-gray-600">
-            <div className="border flex flex-col items-center px-6 gap-y-3 py-16  rounded-sm hover:bg-black/5 ">
-                <span className="text-4xl font-semibold">{value}</span>
+        <div className=" bg-slate-300 hover:scale-100 dark:bg-white/5 dark:border-gray-600 ">
+            <div className="border rounded-md flex flex-col items-center px-6 gap-y-3 py-16 hover:bg-black/5 ">
+                <span className="text-4xl font-semibold dark:text-white">
+                    {value}
+                </span>
                 <div className="flex flex-col justify-center items-center gap-y-2">
-                    <span className="text-lg">{text}</span>
+                    <span className="text-lg dark:text-white">{text}</span>
 
-                    {text == "Hired" ? (
-                        <BiHappy size={30} />
-                    ) : text == "Rejected" ? (
-                        <TbCancel size={30} />
-                    ) : text == "Total Applications" ? (
-                        <User />
-                    ) : (
-                        <Handbag size={30} />
-                    )}
+                    <span className="dark:text-yellow-900">
+                        {text == "Hired" ? (
+                            <BiHappy size={30} />
+                        ) : text == "Rejected" ? (
+                            <TbCancel size={30} />
+                        ) : text == "Total Applications" ? (
+                            <User />
+                        ) : (
+                            <Handbag size={30} />
+                        )}
+                    </span>
                 </div>
             </div>
         </div>

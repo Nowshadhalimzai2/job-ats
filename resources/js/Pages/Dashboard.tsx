@@ -8,7 +8,6 @@ const Dashboard = () => {
     const data = usePage().props.statuses as { status: string; total: number };
     const totalJobs = usePage().props.totalJobs as number;
     const totalApplicants = usePage().props.totalApplicants as number;
-    console.log("data: ", data);
 
     return (
         <>

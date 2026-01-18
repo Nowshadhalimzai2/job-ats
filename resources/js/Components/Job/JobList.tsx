@@ -1,10 +1,12 @@
 import { JobProps } from "@/types/customTypes";
-import { Clock, Filter, LocateIcon, Search } from "lucide-react";
+import { Clock, LocateIcon, Search } from "lucide-react";
 import React, { useEffect, useState } from "react";
 import { BsCash } from "react-icons/bs";
 import { MdDescription } from "react-icons/md";
 import JobFilter from "./JobFilter";
 import TextInput from "../TextInput";
+import Filter from "../Filter";
+import FilterOption from "./FilterOption";
 
 const JobList = ({ allJobs }: { allJobs: JobProps[] }) => {
     const [jobs, setJobs] = useState<JobProps[]>(() => allJobs);
@@ -30,12 +32,11 @@ const JobList = ({ allJobs }: { allJobs: JobProps[] }) => {
 
     return (
         <div>
-            {/* ================ FILTER OPTIONS AND PAGE TITLE */}
+            {/* ================ PAGE TITLE */}
             <section className="flex items-center justify-center my-12 pb-10">
                 <h1 className="text-center flex-1 text-3xl ml8 font-semibold">
                     All Available Jobs
                 </h1>
-                <JobFilter jobs={jobs} setJobs={setJobs} />
             </section>
 
             <div className="JobButton flex justify-end pb-5 mr-40 rounded-sm">
@@ -50,6 +51,9 @@ const JobList = ({ allJobs }: { allJobs: JobProps[] }) => {
 
             {/*==================== job search section =================*/}
             <section className=" flex flex-col max-w-4xl mx-auto  z-0">
+                <div className="FilterSection">
+                    <JobFilter jobs={jobs} setJobs={setJobs} />
+                </div>
                 <div className="relative">
                     <Search className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-gray-400 " />
                     <TextInput

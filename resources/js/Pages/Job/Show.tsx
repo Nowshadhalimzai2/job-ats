@@ -44,7 +44,7 @@ const Show = ({ job }: { job: JobProps }) => {
                         className=" p-3 border rounded-md bg-blue-950 text-white hover:bg-blue-500"
                     >
                         {" "}
-                        Apply Now
+                        Add Applicant
                     </a>
                 </div>
 

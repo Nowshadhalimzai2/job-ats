@@ -5,27 +5,15 @@ use App\Http\Controllers\MyJobController;
 use App\Http\Controllers\ProfileController;
 use App\Models\Application as ModelsApplication;
 use App\Models\MyJob;
-use Illuminate\Container\Attributes\DB;
-use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\DB as FacadesDB;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
 Route::get('/', function () {
-    return Inertia::render('Welcome', [
-        'canLogin' => Route::has('login'),
-        'canRegister' => Route::has('register'),
-        'laravelVersion' => Application::VERSION,
-        'phpVersion' => PHP_VERSION,
-    ]);
+
+    return redirect(route('dashboard'));
 });
 
-// Route::middleware(['auth', 'verified'])->prefix('jobs')->group(function () {
-//     Route::get('/', [MyJobController::class, 'index'])->name('jobs.index');
-//     Route::get('/job',[MyJobController::class,'show'])->name('jobs.show');
-//     Route::get('/job/edit',[MyJobController::class,'edit'])->name('jobs.edit');
-
-// });
 
 Route::middleware(['auth', 'web'])->resource('jobs', MyJobController::class);
 Route::middleware(['auth', 'web'])->resource('applications', ApplicationController::class)->except('create');

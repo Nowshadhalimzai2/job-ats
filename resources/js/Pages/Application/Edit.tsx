@@ -102,13 +102,14 @@ const edit = ({ applicant }: { applicant: ApplicationProps }) => {
                                         <select
                                             name="status"
                                             id="status"
-                                            value={data.status}
+                                            value={data.status ?? 1}
                                             onChange={(e) =>
                                                 setData(
                                                     "status",
                                                     e.target.value as Status
                                                 )
                                             }
+                                            className="mt-1 block w-full rounded-md border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 shadow-sm focus:ring-indigo-500 focus:border-indigo-500"
                                         >
                                             <option value="applied">
                                                 Applied

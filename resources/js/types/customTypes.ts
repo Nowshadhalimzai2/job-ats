@@ -3,7 +3,7 @@ export interface JobProps {
         id: number;
         title: string;
         location: string;
-        status: ["open", "closed"];
+        status: "open"| "close";
         salary: string;
         description: string;
         closing_date: string;
