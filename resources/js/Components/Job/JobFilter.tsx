@@ -12,8 +12,6 @@ const Filter = ({ jobs, setJobs, className }: Props) => {
     // const [sortOption, setSortOption] = useState<string>("");
     const allJobs: JobProps[] = jobs;
     const handleSortChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-        console.log("entered");
-
         const value = e.target.value;
         setFilterBasedOn(value);
 
